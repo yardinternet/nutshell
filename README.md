@@ -48,6 +48,11 @@
 > - View Composers in the app/View/Composers directory will no longer be loaded automatically. To ensure they are registered, you have to configure them manually.
 > - Console Commands in the app/Console/Commands directory will no longer be loaded automatically. To ensure they are register, you have to configure them manually.
 
+> [!WARNING]
+> Nutshell overrides Blade's `@class` and `@style` directives so their output is HTML-escaped. Existing entities such as `&quot;` are not escaped a second time.
+> A `class` or `style` directive registered in your theme's `config/view.php` under `directives` still takes precedence.
+> After upgrading, run `wp acorn view:clear`. Blade only recompiles views whose source changed, so cached views keep the old, unescaped output until the cache is cleared.
+
 1. **Child Theme Setup**
    - Create a child theme with Sage as the parent theme. See [WordPress Child Themes](https://developer.wordpress.org/themes/advanced-topics/child-themes/#how-to-create-a-child-theme).
 
